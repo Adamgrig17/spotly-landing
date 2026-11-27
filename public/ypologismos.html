@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Υπολογισμός απόδοσης θέσης · Spotly</title>
+<meta name="description" content="Υπολογίστε ενδεικτικά πόσα αποδίδει μια θέση στάθμευσης στη Spotly: ανά μήνα, ανά χρόνο και ως ποσοστό επί της τιμής αγοράς.">
+<style>
+  :root{
+    --bg:#eceef1; --card:#ffffff; --ink:#14171a; --muted:#4d545b; --faint:#8a9199;
+    --line:#e6e8eb; --surface:#f5f7f8; --black:#050505; --green:#00E676; --deep:#0A7A45;
+    --mint:#eafaf0; --mintline:#d4f2e0; --night:#0f1a14; --nightline:#1f3a2a;
+    --c-month:#00E676; --c-week:#38b6ff; --c-day:#b58cff; --c-hour:#ffc247;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  button{font:inherit}
+  .wrap{max-width:680px;margin:0 auto;padding:16px 12px 0}
+  .card{background:var(--card);border-radius:18px;overflow:hidden}
+
+  /* HERO */
+  .hero{background:radial-gradient(120% 90% at 50% 0%,#0f2a1c 0%,#050505 62%);color:#fff;text-align:center;padding:30px 22px 26px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.3px;margin-bottom:18px}
+  .brand img{width:34px;height:34px;border-radius:9px;display:block}
+  .chip{display:inline-block;background:rgba(0,230,118,.12);color:var(--green);font-size:11.5px;font-weight:800;letter-spacing:2px;padding:6px 12px;border-radius:20px;margin-bottom:14px}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.8px;margin:0 0 12px}
+  h1 span{color:var(--green)}
+  .hero p{color:#b9c0c7;font-size:15.5px;line-height:1.6;margin:0 auto 22px;max-width:450px}
+  .hero-live{display:flex;gap:10px;max-width:460px;margin:0 auto}
+  .hero-live div{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(0,230,118,.25);border-radius:14px;padding:14px 8px}
+  .hero-live small{display:block;color:var(--faint);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:4px}
+  .hero-live strong{display:block;font-size:28px;font-weight:800;letter-spacing:-.8px;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hero-live .y strong{color:#fff}
+  .hero-note{color:var(--faint);font-size:12px;margin-top:10px}
+
+  .body{padding:28px 22px 8px}
+  .label{color:var(--deep);font-size:12px;font-weight:800;letter-spacing:2px;margin:0 0 6px}
+  h2{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:0 0 6px}
+  .lead{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 16px}
+  section{margin-bottom:30px}
+
+  /* PRESETS */
+  .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .preset{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+  .preset b{display:block;font-size:14px;margin-bottom:3px}
+  .preset span{display:block;color:var(--faint);font-size:12px;line-height:1.4}
+  .preset:hover{border-color:#cfd5da}
+  .preset[aria-pressed=true]{border-color:var(--green);background:var(--mint)}
+  .preset:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+
+  /* FIELDS */
+  .field{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 10px}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .name{font-size:15px;font-weight:650;display:block}
+  .hint{display:block;color:var(--faint);font-size:12.5px;font-weight:400;line-height:1.45;margin-top:2px}
+  .val{font-size:21px;font-weight:800;letter-spacing:-.4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:#d9dde1;outline:none;margin:8px 0 4px;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--green);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--green)}
+  input[type=range]:focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+  .scale{display:flex;justify-content:space-between;color:var(--faint);font-size:11.5px}
+
+  .price-box{background:var(--black);color:#fff;border-radius:16px;padding:18px 16px 16px}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .stepper button{width:46px;height:46px;border-radius:50%;border:0;background:#1d2226;color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:0 0 auto}
+  .stepper button:active{background:#2a3136}
+  .stepper button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .stepper .mid{text-align:center}
+  .stepper .mid strong{display:block;font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+  .stepper .mid span{color:#b9c0c7;font-size:13px}
+  .price-box input[type=range]{background:#2a3136;margin-top:14px}
+  .price-box .scale{color:#7d858d}
+  .drv{color:#b9c0c7;font-size:13px;text-align:center;margin-top:10px}
+  .packs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+  .pack{background:var(--night);border:1px solid var(--nightline);border-radius:10px;text-align:center;padding:9px 2px}
+  .pack b{display:block;color:var(--faint);font-size:10.5px;letter-spacing:.6px;font-weight:700;margin-bottom:3px}
+  .pack span{color:var(--green);font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .explain{background:var(--surface);border-radius:12px;padding:12px 14px;margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .explain b{color:var(--ink)}
+
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+  .switch{position:relative;flex:0 0 auto;width:52px;height:30px}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .slider{position:absolute;inset:0;background:#c9ced3;border-radius:30px;transition:.2s}
+  .slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .switch input:checked + .slider{background:var(--green)}
+  .switch input:checked + .slider:before{transform:translateX(22px)}
+  .switch input:focus-visible + .slider{outline:2px solid var(--deep);outline-offset:2px}
+  .dim{opacity:.35;pointer-events:none;filter:grayscale(1)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+  .occ{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:2px 0 10px}
+  .occ-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .occ-top b{color:var(--ink)}
+  .occ-bar{height:10px;border-radius:5px;background:#eef0f2;overflow:hidden;display:flex}
+  .occ-bar i{display:block;height:100%}
+  .warn{display:none;background:#fff6e5;border:1px solid #ffe0a3;color:#7a4b00;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px}
+
+  .money{display:flex;align-items:center;gap:8px;margin-top:8px}
+  .money input{width:100%;font:inherit;font-size:19px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-variant-numeric:tabular-nums}
+  .money input:focus{outline:2px solid var(--green);border-color:transparent}
+
+  /* RESULT */
+  .result{background:var(--black);color:#fff;border-radius:18px;padding:22px 18px 18px}
+  .result .label{color:var(--green)}
+  .result h2{color:#fff}
+  .big{display:flex;gap:10px;margin:14px 0 0}
+  .big > div{flex:1;background:var(--night);border:1px solid var(--nightline);border-radius:14px;padding:14px 10px;text-align:center}
+  .big small{display:block;color:var(--faint);font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px}
+  .big strong{display:block;color:var(--green);font-size:30px;font-weight:800;letter-spacing:-.8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .big .y strong{color:#fff}
+  .yield{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);border-radius:12px;padding:12px 14px;margin-top:10px}
+  .yield span{color:#b9c0c7;font-size:13.5px;line-height:1.4}
+  .yield strong{color:var(--green);font-size:22px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .split{margin-top:12px}
+  .gross{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;color:#b9c0c7;font-size:13.5px}
+  .gross b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums}
+  .share{display:flex;align-items:center;gap:12px;border-top:1px solid #22272c;margin-top:16px;padding-top:16px;color:#b9c0c7;font-size:14px;line-height:1.5}
+  .share b{color:#fff}
+  .share .pct{flex:0 0 auto;background:var(--green);color:var(--black);font-weight:800;font-size:17px;border-radius:10px;padding:8px 10px}
+  .split-bar{height:12px;border-radius:6px;background:#1d2226;overflow:hidden;display:flex}
+  .split-bar i{display:block;height:100%;transition:width .2s}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:13px;color:#b9c0c7}
+  .legend div{display:flex;justify-content:space-between;gap:8px}
+  .legend b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* EXPLAIN */
+  .facts{display:grid;gap:10px}
+  .fact{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .fact .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--black);color:var(--green);font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center}
+  .fact b{display:block;font-size:14.5px;margin-bottom:2px}
+  .fact p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+
+  .cta{background:var(--mint);border:1px solid var(--mintline);border-radius:16px;padding:22px 18px;text-align:center}
+  .cta h3{margin:0 0 6px;font-size:18px;letter-spacing:-.3px}
+  .cta p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .btn{display:inline-block;background:var(--green);color:var(--black);font-weight:800;font-size:16px;text-decoration:none;padding:14px 28px;border-radius:100px}
+  .tel{display:block;margin-top:12px;color:var(--deep);font-weight:800;font-size:18px;text-decoration:none}
+
+  footer{background:var(--black);color:#7d858d;text-align:center;font-size:12px;line-height:1.65;padding:22px 20px 26px}
+  footer a{color:var(--green);text-decoration:none}
+  footer .tag{color:var(--green);font-weight:600;margin-bottom:6px}
+
+  /* STICKY BAR */
+  .sticky{position:sticky;bottom:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(236,238,241,0) 0%,var(--bg) 35%)}
+  .sticky-in{max-width:656px;margin:0 auto;background:var(--black);color:#fff;border-radius:16px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .sticky-in .t{flex:1;min-width:0}
+  .sticky-in small{display:block;color:var(--faint);font-size:11px;letter-spacing:.6px;font-weight:700}
+  .sticky-in strong{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sticky-in strong span{color:var(--green)}
+  .sticky-in em{display:block;font-style:normal;color:#b9c0c7;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .sticky-in em span{color:#fff;font-weight:700}
+  .sticky-in a{flex:0 0 auto;background:var(--green);color:var(--black);font-weight:800;font-size:13.5px;text-decoration:none;padding:10px 14px;border-radius:100px}
+
+  @media (max-width:440px){
+    .wrap{padding:0}
+    .card{border-radius:0}
+    .body{padding:24px 16px 6px}
+    h1{font-size:26px}
+    .hero-live strong{font-size:24px}
+    .big strong{font-size:25px}
+    .pack span{font-size:12.5px}
+    .presets{grid-template-columns:1fr}
+    .preset{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .preset span{text-align:right}
+    .stepper .mid strong{font-size:34px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+
+  <header class="hero">
+    <div class="brand"><img src="/logo.png" alt="">Spotly</div><br>
+    <div class="chip">ΥΠΟΛΟΓΙΣΜΟΣ ΑΠΟΔΟΣΗΣ</div>
+    <h1>Πόσα αποδίδει<br><span>η θέση σας;</span></h1>
+    <p>Επιλέξτε σενάριο ή ρυθμίστε τιμή, μέρες και ώρες. Το αποτέλεσμα αλλάζει αμέσως.</p>
+    <div class="hero-live" aria-live="polite">
+      <div><small>ΕΣΕΙΣ · ΤΟΝ ΜΗΝΑ</small><strong id="hM">120 €</strong></div>
+      <div class="y"><small>ΕΣΕΙΣ · ΤΟΝ ΧΡΟΝΟ</small><strong id="hY">1.446 €</strong></div>
+    </div>
+    <div class="hero-note">Το 80% που λαμβάνετε εσείς</div>
+  </header>
+
+  <main class="body">
+
+    <section>
+      <div class="label">ΞΕΚΙΝΗΣΤΕ ΑΠΟ ΕΔΩ</div>
+      <h2>Διαλέξτε ένα σενάριο</h2>
+      <p class="lead">Τρία έτοιμα παραδείγματα για να πάρετε μια ιδέα. Μετά μπορείτε να αλλάξετε ό,τι θέλετε από κάτω.</p>
+      <div class="presets" role="group" aria-label="Σενάρια">
+        <button class="preset" type="button" data-p="stable"><b>Σταθερό</b><span>1 οδηγός, όλο τον μήνα</span></button>
+        <button class="preset" type="button" data-p="mixed" aria-pressed="true"><b>Μεικτό</b><span>10 μέρες + 20 ώρες</span></button>
+        <button class="preset" type="button" data-p="high"><b>Υψηλή ζήτηση</b><span>18 μέρες + 30 ώρες</span></button>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">01 · Η ΤΙΜΗ</div>
+      <h2>Η τιμή της θέσης σας</h2>
+      <p class="lead">Εσείς ορίζετε την ωριαία τιμή της θέσης. Από αυτήν η εφαρμογή βγάζει αυτόματα τις τιμές για ημέρα, εβδομάδα και μήνα. Όλες οι τιμές εδώ είναι χωρίς ΦΠΑ.</p>
+      <div class="price-box">
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Μείωση τιμής κατά 10 λεπτά">−</button>
+          <div class="mid"><strong id="priceVal">3,70 €</strong><span>την ώρα, χωρίς ΦΠΑ</span></div>
+          <button type="button" id="plus" aria-label="Αύξηση τιμής κατά 10 λεπτά">+</button>
+        </div>
+        <input type="range" id="price" min="3" max="8" step="0.1" value="3.7" aria-label="Ωριαία τιμή">
+        <div class="scale"><span>3,00 €</span><span>Προτεινόμενη για κέντρο: 3,70 €</span><span>8,00 €</span></div>
+        <div class="drv" id="drv">Ο οδηγός πληρώνει 4,59 € την ώρα με ΦΠΑ</div>
+        <div class="packs" aria-live="polite">
+          <div class="pack"><b>ΩΡΑ</b><span id="pH">3,70 €</span></div>
+          <div class="pack"><b>ΗΜΕΡΑ</b><span id="pD">7,66 €</span></div>
+          <div class="pack"><b>ΕΒΔΟΜΑΔΑ</b><span id="pW">45,59 €</span></div>
+          <div class="pack"><b>ΜΗΝΑΣ</b><span id="pM">95,73 €</span></div>
+        </div>
+      </div>
+      <div class="explain"><b>Τι σημαίνουν τα πακέτα:</b> ο οδηγός κλείνει τη θέση σας για όσο τη χρειάζεται. Οι μεγαλύτερες κρατήσεις έχουν χαμηλότερη τιμή ανά μέρα, όπως σε κάθε πάρκινγκ, αλλά γεμίζουν τη θέση για πολλές μέρες με μία κράτηση.</div>
+    </section>
+
+    <section>
+      <div class="label">02 · Η ΖΗΤΗΣΗ</div>
+      <h2>Πόσο συχνά κλείνεται η θέση</h2>
+      <p class="lead">Μια θέση μπορεί να την κλείνει ένας οδηγός για όλο τον μήνα, ή πολλοί οδηγοί για λιγότερο. Ορίστε πόσες κρατήσεις περιμένετε σε έναν μήνα.</p>
+
+      <div class="field">
+        <label class="toggle" for="monthly">
+          <span><span class="name"><span class="dot" style="background:var(--c-month)"></span>Μηνιαία κράτηση</span><span class="hint">Ένας οδηγός κλείνει τη θέση για ολόκληρο τον μήνα. Το πιο σταθερό εισόδημα.</span></span>
+          <span class="switch"><input type="checkbox" id="monthly"><span class="slider"></span></span>
+        </label>
+      </div>
+
+      <div id="flex">
+        <div class="field">
+          <div class="row"><label for="weeks"><span class="name"><span class="dot" style="background:var(--c-week)"></span>Εβδομαδιαίες κρατήσεις</span><span class="hint">Πόσες εβδομάδες τον μήνα κλείνεται η θέση ολόκληρη</span></label><div class="val" id="weeksVal">0</div></div>
+          <input type="range" id="weeks" min="0" max="4" step="1" value="0">
+          <div class="scale"><span>0</span><span>4</span></div>
+        </div>
+        <div class="field">
+          <div class="row"><label for="days"><span class="name"><span class="dot" style="background:var(--c-day)"></span>Ημερήσιες κρατήσεις</span><span class="hint">Πόσες ολόκληρες μέρες τον μήνα</span></label><div class="val" id="daysVal">10</div></div>
+          <input type="range" id="days" min="0" max="30" step="1" value="10">
+          <div class="scale"><span>0</span><span>30</span></div>
+        </div>
+        <div class="field">
+          <div class="row"><label for="hours"><span class="name"><span class="dot" style="background:var(--c-hour)"></span>Ωριαίες κρατήσεις</span><span class="hint">Σύνολο ωρών τον μήνα, από σύντομες κρατήσεις</span></label><div class="val" id="hoursVal">20 ώρες</div></div>
+          <input type="range" id="hours" min="0" max="150" step="5" value="20">
+          <div class="scale"><span>0</span><span>150</span></div>
+        </div>
+        <div class="occ">
+          <div class="occ-top"><span>Πόσο γεμάτη είναι η θέση</span><span><b id="occVal">11</b> από 30 μέρες</span></div>
+          <div class="occ-bar" aria-hidden="true"><i id="oW" style="background:var(--c-week)"></i><i id="oD" style="background:var(--c-day)"></i><i id="oH" style="background:var(--c-hour)"></i></div>
+          <div class="warn" id="warn">Οι κρατήσεις ξεπερνούν τις 30 μέρες του μήνα. Μειώστε τις για ρεαλιστικό σενάριο.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">03 · Η ΕΠΕΝΔΥΣΗ</div>
+      <h2>Πόσες θέσεις, σε τι τιμή</h2>
+      <p class="lead">Συμπληρώστε την τιμή αγοράς για να δείτε την ετήσια απόδοση ως ποσοστό.</p>
+      <div class="field">
+        <div class="row"><label for="spots"><span class="name">Αριθμός θέσεων</span><span class="hint">Όλες με το ίδιο σενάριο</span></label><div class="val" id="spotsVal">1</div></div>
+        <input type="range" id="spots" min="1" max="20" step="1" value="1">
+        <div class="scale"><span>1</span><span>20</span></div>
+      </div>
+      <div class="field">
+        <label for="cost"><span class="name">Τιμή αγοράς ανά θέση</span><span class="hint">Προαιρετικό</span></label>
+        <div class="money"><input id="cost" type="text" inputmode="numeric" placeholder="π.χ. 15.000" autocomplete="off"><span style="font-weight:700">€</span></div>
+      </div>
+    </section>
+
+    <section id="result">
+      <div class="result" aria-live="polite">
+        <div class="label">ΤΟ ΑΠΟΤΕΛΕΣΜΑ</div>
+        <h2 id="sumLine">Για 1 θέση</h2>
+        <div class="gross"><span>Έσοδα θέσης χωρίς ΦΠΑ</span><b><span id="gM">151 €</span> / μήνα · <span id="gY">1.807 €</span> / χρόνο</b></div>
+        <div class="split">
+          <div class="split-bar" aria-hidden="true"><i id="sMo" style="background:var(--c-month)"></i><i id="sW" style="background:var(--c-week)"></i><i id="sD" style="background:var(--c-day)"></i><i id="sH" style="background:var(--c-hour)"></i></div>
+          <div class="legend">
+            <div><span><span class="dot" style="background:var(--c-month)"></span>Μήνας</span><b id="lMo">0 €</b></div>
+            <div><span><span class="dot" style="background:var(--c-week)"></span>Εβδομάδες</span><b id="lW">0 €</b></div>
+            <div><span><span class="dot" style="background:var(--c-day)"></span>Μέρες</span><b id="lD">0 €</b></div>
+            <div><span><span class="dot" style="background:var(--c-hour)"></span>Ώρες</span><b id="lH">0 €</b></div>
+          </div>
+        </div>
+        <div class="share"><span class="pct">80%</span><span>Από αυτά, <b>εσείς λαμβάνετε το 80%</b>, με μηνιαία εκκαθάριση στον λογαριασμό σας.</span></div>
+        <div class="big">
+          <div><small>ΕΣΕΙΣ · ΤΟΝ ΜΗΝΑ</small><strong id="outM">120 €</strong></div>
+          <div class="y"><small>ΕΣΕΙΣ · ΤΟΝ ΧΡΟΝΟ</small><strong id="outY">1.446 €</strong></div>
+        </div>
+        <div class="yield"><span>Ετήσια απόδοση<br>επί της τιμής αγοράς (με το 80%)</span><strong id="outR">—</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">ΤΙ ΣΗΜΑΙΝΟΥΝ ΤΑ ΠΟΣΑ</div>
+      <h2>Διαβάστε το σωστά</h2>
+      <div class="facts">
+        <div class="fact"><div class="n">1</div><div><b>Το 80% είναι δικό σας</b><p>Οι τιμές της θέσης είναι χωρίς ΦΠΑ. Από τα έσοδα αυτά, εσείς λαμβάνετε το 80% και η Spotly κρατά το 20% για όλη τη διαχείριση: οδηγούς, πληρωμές, υποστήριξη. Το ποσό σας κατατίθεται κάθε μήνα στον λογαριασμό σας.</p></div></div>
+        <div class="fact"><div class="n">2</div><div><b>Πριν από τον δικό σας φόρο</b><p>Το έσοδο δηλώνεται ως εισόδημα από ακίνητα και φορολογείται κανονικά. Δεν αφαιρούνται επίσης κοινόχρηστα, ΕΝΦΙΑ ή άλλα έξοδα της θέσης. Για το καθαρό μετά από φόρους, ρωτήστε τον λογιστή σας.</p></div></div>
+        <div class="fact"><div class="n">3</div><div><b>Είναι παράδειγμα, όχι υπόσχεση</b><p>Η πραγματική απόδοση εξαρτάται από την περιοχή, την τιμή που θα ορίσετε και τη ζήτηση. Πριν αγοράσετε, μπορούμε να σας πούμε τι ζήτηση βλέπουμε στην περιοχή που σας ενδιαφέρει.</p></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="cta">
+        <h3>Να δούμε μαζί τις περιοχές σας;</h3>
+        <p>Στείλτε μας τις θέσεις που εξετάζετε και σας λέμε τι ζήτηση βλέπουμε εκεί, πριν αγοράσετε.</p>
+        <a class="btn" href="https://calendar.app.google/xEvXQc5DEkG5MvhVA">Κλείστε ραντεβού</a>
+        <a class="tel" href="tel:+306949172459">694 917 2459</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="tag">Park Smart. Earn Easy.</div>
+    <div style="margin-bottom:10px"><a href="https://www.parkspotly.gr">www.parkspotly.gr</a> · <a href="mailto:info@parkspotly.gr">info@parkspotly.gr</a> · <a href="tel:+306949172459">694 917 2459</a></div>
+    SPOTLY PARKING MANAGEMENT Ε.Ε. · ΑΦΜ 803339090 · ΓΕΜΗ 194898201000
+  </footer>
+
+</div>
+</div>
+
+<div class="sticky" id="sticky">
+  <div class="sticky-in">
+    <div class="t"><small id="stLabel">ΕΣΕΙΣ (80%) · 1 ΘΕΣΗ</small><strong><span id="stM">151 €</span> τον μήνα</strong><em><span id="stY">1.807 €</span> τον χρόνο</em></div>
+    <a href="#result">Αναλυτικά</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Αναλογίες από την εφαρμογή (κέντρο / premium), χωρίς ΦΠΑ: ώρα 3,70 → ημέρα 7,66 · εβδομάδα 45,59 · μήνας 95,73. Ο ιδιοκτήτης λαμβάνει SHARE (80%).
+  var REF=3.70, DAY=7.66/REF, WEEK=45.59/REF, MONTH=95.73/REF, VAT=1.24, MIN=3, MAX=8, SHARE=0.80;
+  var $=function(id){return document.getElementById(id);};
+  var nf2=new Intl.NumberFormat('el-GR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var nf0=new Intl.NumberFormat('el-GR',{maximumFractionDigits:0});
+  var nf1=new Intl.NumberFormat('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  function eur2(x){return nf2.format(x)+' €';}
+  function eur0(x){return nf0.format(Math.round(x))+' €';}
+  function cost(){var v=$('cost').value.replace(/[^\d]/g,'');return v?parseInt(v,10):0;}
+  function paint(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('background','linear-gradient(90deg,#00E676 '+p+'%,'+(el.id==='price'?'#2a3136':'#d9dde1')+' '+p+'%)');}
+  var PRESETS={stable:{monthly:true,weeks:0,days:0,hours:0},mixed:{monthly:false,weeks:0,days:10,hours:20},high:{monthly:false,weeks:0,days:18,hours:30}};
+  function setPreset(k){var p=PRESETS[k];$('monthly').checked=p.monthly;$('weeks').value=p.weeks;$('days').value=p.days;$('hours').value=p.hours;mark(k);calc();}
+  function mark(k){document.querySelectorAll('.preset').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===k?'true':'false');});}
+  function calc(){
+    var h=+$('price').value, d=h*DAY, w=h*WEEK, m=h*MONTH;
+    $('priceVal').textContent=eur2(h);
+    $('drv').textContent='Ο οδηγός πληρώνει '+eur2(h*VAT)+' την ώρα με ΦΠΑ';
+    $('pH').textContent=eur2(h);$('pD').textContent=eur2(d);$('pW').textContent=eur2(w);$('pM').textContent=eur2(m);
+    var monthly=$('monthly').checked;
+    $('flex').classList.toggle('dim',monthly);
+    var weeks=+$('weeks').value, days=+$('days').value, hours=+$('hours').value, spots=+$('spots').value;
+    $('weeksVal').textContent=weeks;$('daysVal').textContent=days;$('hoursVal').textContent=hours+' ώρες';$('spotsVal').textContent=spots;
+    var dayEq=weeks*7+days+hours/24;
+    $('occVal').textContent=nf0.format(Math.round(dayEq));
+    var tot=Math.max(30,dayEq);
+    $('oW').style.width=(weeks*7/tot*100)+'%';$('oD').style.width=(days/tot*100)+'%';$('oH').style.width=(hours/24/tot*100)+'%';
+    $('warn').style.display=(!monthly&&dayEq>30)?'block':'none';
+    var vMo=monthly?m:0, vW=monthly?0:weeks*w, vD=monthly?0:days*d, vH=monthly?0:hours*h;
+    var per=vMo+vW+vD+vH, gmo=per*spots, gyr=gmo*12, mo=gmo*SHARE, yr=mo*12;
+    $('gM').textContent=eur0(gmo);$('gY').textContent=eur0(gyr);
+    ['outM','hM','stM'].forEach(function(id){$(id).textContent=eur0(mo);});
+    ['outY','hY','stY'].forEach(function(id){$(id).textContent=eur0(yr);});
+    $('sumLine').textContent=spots===1?'Για 1 θέση':'Για '+spots+' θέσεις';
+    $('stLabel').textContent='ΕΣΕΙΣ (80%) · '+(spots===1?'1 ΘΕΣΗ':spots+' ΘΕΣΕΙΣ');
+    var c=cost();$('outR').textContent=c>0?nf1.format(yr/(c*spots)*100)+'%':'—';
+    var s=per||1;
+    $('sMo').style.width=(vMo/s*100)+'%';$('sW').style.width=(vW/s*100)+'%';$('sD').style.width=(vD/s*100)+'%';$('sH').style.width=(vH/s*100)+'%';
+    $('lMo').textContent=eur0(vMo*spots);$('lW').textContent=eur0(vW*spots);$('lD').textContent=eur0(vD*spots);$('lH').textContent=eur0(vH*spots);
+    ['price','weeks','days','hours','spots'].forEach(function(id){paint($(id));});
+  }
+  function step(dx){var p=$('price');var v=Math.round((+p.value+dx)*10)/10;p.value=Math.min(MAX,Math.max(MIN,v));calc();}
+  $('minus').addEventListener('click',function(){step(-0.1);});
+  $('plus').addEventListener('click',function(){step(0.1);});
+  document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){setPreset(b.dataset.p);});});
+  ['weeks','days','hours','monthly'].forEach(function(id){$(id).addEventListener('input',function(){mark('');calc();});$(id).addEventListener('change',function(){mark('');calc();});});
+  ['price','spots'].forEach(function(id){$(id).addEventListener('input',calc);});
+  $('cost').addEventListener('input',function(){var v=$('cost').value.replace(/[^\d]/g,'');$('cost').value=v?nf0.format(+v):'';calc();});
+  // Η κάτω μπάρα κρύβεται όταν φαίνεται το αποτέλεσμα
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){$('sticky').style.visibility=e[0].isIntersecting?'hidden':'visible';},{threshold:.2}).observe($('result'));}
+  calc();
+})();
+</script>
+</body>
+</html>
