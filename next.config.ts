@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   // The built-in slash redirect is a relative 308, so /promo/spartak/ on the
   // apex would stay on parkspotly.gr. The host redirect below handles it.
   skipTrailingSlashRedirect: true,
+  serverExternalPackages: ['@napi-rs/canvas'],
+  outputFileTracingIncludes: {
+    '/api/countdown.gif': ['./lib/email-countdown/fonts/**'],
+  },
   experimental: {
     inlineCss: true,
     optimizePackageImports: ['lucide-react'],
