@@ -167,7 +167,7 @@ const faqContent = {
       },
       {
         question: "Τι συμβαίνει αν ο οδηγός δεν πάρει το αυτοκίνητό του όταν λήξει ο χρόνος του;",
-        answer: "Προστατεύουμε τον χρόνο και τον χώρο σας. Μετά από ένα μικρό περιθώριο ανοχής, ο οδηγός χρεώνεται αυτόματα για κάθε μισάωρο που ξεκινά ποσό ίσο με την ωριαία τιμή της θέσης, δηλαδή διπλάσια ωριαία χρέωση, έως ένα ανώτατο όριο. Σε θέσεις διαθέσιμες όλο το 24ωρο, το καθαρό ποσό της υπέρβασης, μετά τον ΦΠΑ, μοιράζεται εξίσου ανάμεσα σε εσάς και τη Spotly· αν όμως ο επόμενος οδηγός βρει τη θέση πιασμένη και αποζημιωθεί, η Spotly κρατά τα πρώτα 10 € και το υπόλοιπο, μετά τον ΦΠΑ, αποδίδεται σε εσάς. Σε θέσεις με ωράριο, αποδίδεται σε εσάς όλο το καθαρό ποσό. Αν ο επόμενος οδηγός βρει τη θέση πιασμένη και η αναφορά του εγκριθεί, η κράτησή του ακυρώνεται και δεν λαμβάνετε μίσθωμα για αυτήν."
+        answer: "Προστατεύουμε τον χρόνο και τον χώρο σας. Μετά από ένα μικρό περιθώριο ανοχής, ο οδηγός χρεώνεται αυτόματα για κάθε μισάωρο που ξεκινά ποσό ίσο με την ωριαία τιμή της θέσης, δηλαδή διπλάσια ωριαία χρέωση, έως ένα ανώτατο όριο. Για κρατήσεις που γίνονται πριν από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], σας αποδίδεται το 80% του καθαρού ποσού της υπέρβασης. Για κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ HOSTS] και μετά: σε θέσεις διαθέσιμες όλο το 24ωρο, το καθαρό ποσό της υπέρβασης, μετά τον ΦΠΑ, μοιράζεται εξίσου ανάμεσα σε εσάς και τη Spotly· αν όμως ο επόμενος οδηγός βρει τη θέση πιασμένη και αποζημιωθεί, η Spotly κρατά τα πρώτα 10 € και το υπόλοιπο, μετά τον ΦΠΑ, αποδίδεται σε εσάς. Σε θέσεις με ωράριο, αποδίδεται σε εσάς όλο το καθαρό ποσό. Αν ο επόμενος οδηγός βρει τη θέση πιασμένη και η αναφορά του εγκριθεί, η κράτησή του ακυρώνεται και δεν λαμβάνετε μίσθωμα για αυτήν."
       },
       {
         question: "Η θέση μου είναι σε κλειστό γκαράζ. Μπορώ να την καταχωρήσω στο Spotly;",
@@ -222,7 +222,7 @@ const faqContent = {
       },
       {
         question: "What happens if the driver doesn't collect their car when their time is up?",
-        answer: "We protect your time and your space. After a short grace period, the driver is charged automatically, for each half hour that starts, an amount equal to the spot's hourly price, which is twice the hourly rate, up to a maximum. On spots available around the clock, the net overstay amount, after VAT, is split equally between you and Spotly; if the next driver finds the spot occupied and is compensated, Spotly keeps the first €10 and the rest, after VAT, goes to you. On spots with set hours, you receive the whole net amount. If the next driver finds the spot occupied and their report is approved, their booking is cancelled and you receive no rent for it."
+        answer: "We protect your time and your space. After a short grace period, the driver is charged automatically, for each half hour that starts, an amount equal to the spot's hourly price, which is twice the hourly rate, up to a maximum. For bookings made before [HOST DATE], you receive 80% of the net overstay amount. For bookings from [HOST DATE] on: on spots available around the clock, the net overstay amount, after VAT, is split equally between you and Spotly; if the next driver finds the spot occupied and is compensated, Spotly keeps the first €10 and the rest, after VAT, goes to you. On spots with set hours, you receive the whole net amount. If the next driver finds the spot occupied and their report is approved, their booking is cancelled and you receive no rent for it."
       },
       {
         question: "My spot is in a closed garage. Can I list it on Spotly?",

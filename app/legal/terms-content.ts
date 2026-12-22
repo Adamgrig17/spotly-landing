@@ -37,11 +37,12 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     changes: {
       title: 'Τι άλλαξε',
       items: [
+        { label: 'Από πότε ισχύουν', text: 'για τους οδηγούς, στις νέες κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE]. Για τους hosts, το νέο μοίρασμα της υπέρβασης ισχύει από [ΗΜΕΡΟΜΗΝΙΑ HOSTS]. Οι κρατήσεις που υπάρχουν ήδη κρατούν τους προηγούμενους κανόνες.' },
         { label: 'Υπέρβαση χρόνου και ανώτατο όριο', text: 'χρέωση ανά μισάωρο μετά το περιθώριο ανοχής, με ανώτατο όριο για κάθε κράτηση (ενότητα 3).' },
         { label: 'Προειδοποίηση και αναστολή', text: 'όταν μια κράτηση φτάνει το ανώτατο όριο, την πρώτη φορά ο οδηγός λαμβάνει προειδοποίηση και τις επόμενες αναστολή νέων κρατήσεων· μετρούν οι τελευταίοι 12 μήνες (ενότητα 3).' },
         { label: 'Πιασμένη θέση', text: 'αναφορά με φωτογραφία μέσα από την εφαρμογή, με πλήρη επιστροφή και credits αν εγκριθεί (ενότητα 3).' },
         { label: 'Wallet', text: 'πληρωμή με wallet και κάρτα μαζί· το wallet δεν συνδυάζεται με εκπτωτικό κωδικό (ενότητα 6).' },
-        { label: 'Μοίρασμα της υπέρβασης με τους hosts', text: 'από 80/20 σε 50/50 στις θέσεις 24/7, ή πρώτα 10 € στη Spotly όταν αποζημιώνεται ο επόμενος οδηγός· 100% στον host στις θέσεις με ωράριο (ενότητα 5).' },
+        { label: 'Μοίρασμα της υπέρβασης με τους hosts', text: 'για κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], από 80/20 σε 50/50 στις θέσεις 24/7, ή πρώτα 10 € στη Spotly όταν αποζημιώνεται ο επόμενος οδηγός· 100% στον host στις θέσεις με ωράριο. Μέχρι τότε μένει το 80/20 (ενότητα 5).' },
       ],
     },
     sections: [
@@ -62,6 +63,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
       },
       {
         title: '3. Κρατήσεις, Ακυρώσεις, Υπέρβαση Χρόνου & Πιασμένη Θέση',
+        intro: 'Το ανώτατο όριο, η προειδοποίηση και αναστολή και η πιασμένη θέση ισχύουν για νέες κρατήσεις σε θέσεις Host από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE], όταν η εφαρμογή σου δείχνει το όριο υπέρβασης πριν την πληρωμή. Αν χρησιμοποιείς παλιότερη έκδοση που δεν το δείχνει, και για κρατήσεις που έγιναν πριν από αυτή την ημερομηνία, ισχύουν οι προηγούμενοι όροι.',
         bullets: [
           { label: 'Δωρεάν ακύρωση', text: 'Για θέσεις Host, μπορείς να ακυρώσεις δωρεάν μια κράτηση μέσα σε 10 λεπτά από τη στιγμή που την έκανες. Επιπλέον, μια προγραμματισμένη κράτηση ακυρώνεται δωρεάν έως 1 ώρα πριν την ώρα έναρξης. Αν ακυρώσεις μέσα στην τελευταία ώρα πριν την έναρξη, χρεώνεται η τιμή της κράτησης. Κατά την κράτηση δεν δεσμεύεται επιπλέον ποσό για υπέρβαση. Μετά την έναρξη, η κράτηση μπορεί να ακυρωθεί δωρεάν μόνο μέσα στα πρώτα 10 λεπτά. Για επαγγελματικούς χώρους ισχύει η ενότητα 10.' },
           { label: 'Πακέτα', text: 'Για πακέτα ημέρας, εβδομάδας ή μήνα, η δωρεάν ακύρωση ισχύει όταν απομένουν πάνω από 48 ώρες πριν την έναρξη και γίνεται πλήρης επιστροφή (100%). Στις 48 ώρες πριν την έναρξη και πιο κοντά, δεν παρέχεται επιστροφή (0%) και χρεώνεται η τιμή της κράτησης. Ισχύει επίσης η δωρεάν ακύρωση μέσα σε 10 λεπτά από τη στιγμή της κράτησης.' },
@@ -91,7 +93,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
           { label: 'Μίσθωμα', text: 'Το μίσθωμα του Host ανέρχεται στο 80% της καθαρής (προ ΦΠΑ) αξίας των εισπράξεων από την εκμετάλλευση της θέσης και εκκαθαρίζεται μηνιαίως στον δηλωμένο τραπεζικό λογαριασμό (IBAN) του.' },
           { label: 'Εξοπλισμός (Smart Entry)', text: 'Ο Host είναι υπεύθυνος για την παροχή ρεύματος και σύνδεσης Wi-Fi στον μηχανισμό απομακρυσμένου ανοίγματος του Spotly, όπου αυτός έχει εγκατασταθεί.' },
           { label: 'Διαθεσιμότητα & Πρόσβαση', text: 'Ο χώρος πρέπει να είναι καθαρός, ασφαλής και προσβάσιμος. Κατά τη διάρκεια ενεργής κράτησης, ο Host δεν πρέπει να εμποδίζει την πρόσβαση του Οδηγού.' },
-          { label: 'Μοίρασμα της υπέρβασης', text: 'Οι χρεώσεις υπέρβασης δεν περιλαμβάνονται στο μίσθωμα του 80%. Σε θέσεις διαθέσιμες όλο το 24ωρο, το καθαρό ποσό της υπέρβασης (μετά την αφαίρεση του ΦΠΑ) μοιράζεται εξίσου μεταξύ Spotly και host. Αν όμως ο επόμενος οδηγός βρει τη θέση πιασμένη και αποζημιωθεί μετά από εγκεκριμένη αναφορά, τα πρώτα 10 € της υπέρβασης (με ΦΠΑ) τα κρατά η Spotly και το υπόλοιπο, μετά την αφαίρεση του ΦΠΑ, αποδίδεται στον host. Σε θέσεις με ωράριο, όλο το καθαρό ποσό της υπέρβασης αποδίδεται στον host. Τα ποσά αποδίδονται αφού εισπραχθούν από τον οδηγό. Σε θέσεις 24/7 το μερίδιο του host εμφανίζεται ως «σε εκκαθάριση» μέχρι να κλείσει το περιθώριο αναφοράς του επόμενου οδηγού ή να αποφασιστεί η αναφορά του.' },
+          { label: 'Μοίρασμα της υπέρβασης', text: 'Για κρατήσεις που γίνονται πριν από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], η υπέρβαση μοιράζεται όπως το μίσθωμα: 80% του καθαρού ποσού στον host και 20% στη Spotly. Για κρατήσεις που γίνονται από [ΗΜΕΡΟΜΗΝΙΑ HOSTS] και μετά, ισχύουν τα εξής. Οι χρεώσεις υπέρβασης δεν περιλαμβάνονται στο μίσθωμα του 80%. Σε θέσεις διαθέσιμες όλο το 24ωρο, το καθαρό ποσό της υπέρβασης (μετά την αφαίρεση του ΦΠΑ) μοιράζεται εξίσου μεταξύ Spotly και host. Αν όμως ο επόμενος οδηγός βρει τη θέση πιασμένη και αποζημιωθεί μετά από εγκεκριμένη αναφορά, τα πρώτα 10 € της υπέρβασης (με ΦΠΑ) τα κρατά η Spotly και το υπόλοιπο, μετά την αφαίρεση του ΦΠΑ, αποδίδεται στον host. Σε θέσεις με ωράριο, όλο το καθαρό ποσό της υπέρβασης αποδίδεται στον host. Τα ποσά αποδίδονται αφού εισπραχθούν από τον οδηγό. Σε θέσεις 24/7 το μερίδιο του host εμφανίζεται ως «σε εκκαθάριση» μέχρι να κλείσει το περιθώριο αναφοράς του επόμενου οδηγού ή να αποφασιστεί η αναφορά του.' },
           { label: 'Πιασμένη θέση', text: 'Αν ο επόμενος οδηγός βρει τη θέση πιασμένη και η αναφορά του εγκριθεί, η κράτησή του ακυρώνεται και ο host δεν λαμβάνει μίσθωμα για αυτήν. Ο host μπορεί να ερωτηθεί μέσα από την εφαρμογή αν η θέση ήταν όντως πιασμένη.' },
           { label: 'Ειδοποίηση ορίου', text: 'Ο host ενημερώνεται με email όταν ένας οδηγός φτάσει το ανώτατο όριο χρέωσης, μαζί με το μερίδιό του από την υπέρβαση ή, σε θέσεις 24/7, με την ένδειξη «σε εκκαθάριση» μέχρι να οριστικοποιηθεί.' },
         ],
@@ -189,11 +191,12 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     changes: {
       title: 'What changed',
       items: [
+        { label: 'When it applies', text: 'for drivers, to new bookings from [GO-LIVE DATE]. For hosts, the new overstay split applies from [HOST DATE]. Existing bookings keep the previous rules.' },
         { label: 'Overstay and maximum charge', text: 'a charge per half hour after the grace period, with a maximum for each booking (section 3).' },
         { label: 'Warning and suspension', text: 'when a booking reaches the maximum, the first time the driver receives a warning and after that a suspension of new bookings; only the last 12 months count (section 3).' },
         { label: 'Occupied spot', text: 'report it with a photo in the app, with a full refund and credits if approved (section 3).' },
         { label: 'Wallet', text: 'pay with wallet and card together; the wallet cannot be combined with a promo code (section 6).' },
-        { label: 'Overstay split with hosts', text: 'from 80/20 to 50/50 on 24/7 spots, or the first €10 to Spotly when the next driver is compensated; 100% to the host on spots with set hours (section 5).' },
+        { label: 'Overstay split with hosts', text: 'for bookings made from [HOST DATE], from 80/20 to 50/50 on 24/7 spots, or the first €10 to Spotly when the next driver is compensated; 100% to the host on spots with set hours. Until then it stays 80/20 (section 5).' },
       ],
     },
     sections: [
@@ -214,6 +217,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
       },
       {
         title: '3. Bookings, Cancellations, Overstay & Occupied Spots',
+        intro: 'The maximum charge, the warning and suspension, and the occupied spot rules apply to new bookings of Host spots from [GO-LIVE DATE], when your app shows the overstay maximum before payment. If you use an older version that does not show it, and for bookings made before that date, the previous terms apply.',
         bullets: [
           { label: 'Free cancellation', text: 'For Host spots, you can cancel a booking free of charge within 10 minutes of making it. In addition, a scheduled booking can be cancelled free of charge up to 1 hour before the start time. If you cancel within the last hour before the start, the booking price is charged. No extra amount is authorized at booking for overtime. After the start time, the booking can be cancelled free of charge only within the first 10 minutes. Section 10 applies to professional facilities.' },
           { label: 'Packages', text: 'For day, week, or month packages, free cancellation applies when more than 48 hours remain before the start time, and the refund is full (100%). At 48 hours before the start and closer, there is no refund (0%) and the booking price is charged. Free cancellation within 10 minutes of making the booking also applies.' },
@@ -243,7 +247,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
           { label: 'Rent', text: "The Host's rent amounts to 80% of the net (pre-VAT) value of the proceeds from the exploitation of the spot and is settled monthly to their declared bank account (IBAN)." },
           { label: 'Equipment (Smart Entry)', text: "The Host is responsible for providing power and Wi-Fi connectivity to Spotly's remote-opening device, where installed." },
           { label: 'Availability & Access', text: 'The space must be clean, safe, and accessible. During an active booking, the Host must not obstruct the Driver\'s access.' },
-          { label: 'Overstay split', text: 'Overstay charges are not part of the 80% rent. On spots available around the clock, the net overstay amount (after VAT) is split equally between Spotly and the Host. If, however, the next driver finds the spot occupied and is compensated after an approved report, Spotly keeps the first €10 of the overstay (including VAT) and the rest, after VAT is deducted, goes to the Host. On spots with set hours, the whole net overstay amount goes to the Host. These amounts are paid out once they have been collected from the driver. On 24/7 spots, the Host’s share shows as “being settled” until the next driver’s reporting window closes or their report is decided.' },
+          { label: 'Overstay split', text: 'For bookings made before [HOST DATE], overstay is split like the rent: 80% of the net amount to the Host and 20% to Spotly. For bookings made from [HOST DATE] on, the following applies. Overstay charges are not part of the 80% rent. On spots available around the clock, the net overstay amount (after VAT) is split equally between Spotly and the Host. If, however, the next driver finds the spot occupied and is compensated after an approved report, Spotly keeps the first €10 of the overstay (including VAT) and the rest, after VAT is deducted, goes to the Host. On spots with set hours, the whole net overstay amount goes to the Host. These amounts are paid out once they have been collected from the driver. On 24/7 spots, the Host’s share shows as “being settled” until the next driver’s reporting window closes or their report is decided.' },
           { label: 'Occupied spot', text: 'If the next driver finds the spot occupied and their report is approved, their booking is cancelled and the Host receives no rent for it. The Host may be asked in the app whether the spot was in fact occupied.' },
           { label: 'Maximum charge notice', text: 'The Host is notified by email when a driver reaches the maximum charge, together with the Host’s share of the overstay or, on 24/7 spots, a “being settled” note until it is final.' },
         ],
