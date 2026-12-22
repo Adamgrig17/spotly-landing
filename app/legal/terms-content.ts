@@ -15,7 +15,14 @@ export type LegalDoc = {
   title2: string;
   updated: string;
   /** Short list at the top of the page: one line per change in this version. */
-  changes?: { title: string; items: LegalBullet[] };
+  changes?: {
+    /** The email button opens the page here. */
+    anchor: string;
+    title: string;
+    groups: { title: string; note: string; items: LegalBullet[] }[];
+    footnote: string;
+    privacyLink: string;
+  };
   intro?: string;
   sections: LegalSection[];
   contactTitle: string;
@@ -35,15 +42,32 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     title2: 'Χρήσης',
     updated: 'Τελευταία Ενημέρωση: [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE]',
     changes: {
+      anchor: 'ti-allaxe',
       title: 'Τι άλλαξε',
-      items: [
-        { label: 'Από πότε ισχύουν', text: 'το ανώτατο όριο, η πιασμένη θέση και η πληρωμή με wallet και κάρτα ισχύουν για νέες κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE] με την ενημερωμένη έκδοση της εφαρμογής. Οι υπόλοιπες αλλαγές ισχύουν για κρατήσεις που γίνονται από [ΗΜΕΡΟΜΗΝΙΑ HOSTS] και μετά. Οι κρατήσεις που υπάρχουν ήδη κρατούν τους προηγούμενους κανόνες.' },
-        { label: 'Υπέρβαση χρόνου και ανώτατο όριο', text: 'χρέωση ανά μισάωρο μετά το περιθώριο ανοχής, με ανώτατο όριο για κάθε κράτηση. Για κρατήσεις πριν από [ΗΜΕΡΟΜΗΝΙΑ HOSTS] η χρέωση σταματά και στις 24 ώρες, αν το ποσό είναι χαμηλότερο (ενότητα 3).' },
-        { label: 'Προειδοποίηση και αναστολή', text: 'για κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], όταν μια κράτηση φτάνει το ανώτατο όριο, την πρώτη φορά ο οδηγός λαμβάνει προειδοποίηση και τις επόμενες αναστολή νέων κρατήσεων· μετρούν οι τελευταίοι 12 μήνες. Τίποτα προηγούμενο δεν μετράει (ενότητα 3).' },
-        { label: 'Πιασμένη θέση', text: 'αναφορά με φωτογραφία μέσα από την εφαρμογή, με πλήρη επιστροφή και credits αν εγκριθεί (ενότητα 3).' },
-        { label: 'Wallet', text: 'πληρωμή με wallet και κάρτα μαζί, χωρίς εκπτωτικό κωδικό. Για κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], το wallet δεν συνδυάζεται καθόλου με εκπτωτικό κωδικό (ενότητα 6).' },
-        { label: 'Μοίρασμα της υπέρβασης με τους hosts', text: 'για κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ HOSTS], από 80/20 σε 50/50 στις θέσεις 24/7, ή πρώτα 10 € στη Spotly όταν αποζημιώνεται ο επόμενος οδηγός· 100% στον host στις θέσεις με ωράριο. Μέχρι τότε μένει το 80/20 (ενότητα 5).' },
+      groups: [
+        {
+          title: 'Από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE]',
+          note: 'Για νέες κρατήσεις με την ενημερωμένη έκδοση της εφαρμογής.',
+          items: [
+            { label: 'Όριο στην υπέρβαση', text: 'η χρέωση υπέρβασης έχει ανώτατο όριο για κάθε κράτηση (ενότητα 3).' },
+            { label: 'Πιασμένη θέση', text: 'αναφορά με φωτογραφία από την εφαρμογή. Αν εγκριθεί, πλήρης επιστροφή χρημάτων και credits (ενότητα 3).' },
+            { label: 'Wallet και κάρτα μαζί', text: 'σε μία πληρωμή, χωρίς εκπτωτικό κωδικό (ενότητα 6).' },
+          ],
+        },
+        {
+          title: 'Από [ΗΜΕΡΟΜΗΝΙΑ HOSTS]',
+          note: 'Μόνο για κρατήσεις που γίνονται από αυτή την ημερομηνία και μετά, με την ενημερωμένη έκδοση.',
+          items: [
+            { label: 'Για οδηγούς, αναστολή λογαριασμού', text: 'όταν μια υπέρβαση φτάνει το ανώτατο όριο, την 1η φορά προειδοποίηση, τη 2η αναστολή νέων κρατήσεων για 15 ημέρες, από την 3η και μετά για 1 μήνα. Μετρούν οι τελευταίοι 12 μήνες και τίποτα πριν από αυτή την ημερομηνία (ενότητα 3).' },
+            { label: 'Για hosts, μοίρασμα της υπέρβασης', text: 'στις θέσεις 24/7 από 80/20 γίνεται 50/50. Αν αποζημιωθεί ο επόμενος οδηγός, τα πρώτα 10 € πάνε στη Spotly και το υπόλοιπο στον host. Στις θέσεις με ωράριο, 100% στον host. Το μοίρασμα της ίδιας της κράτησης μένει 80/20 (ενότητα 5).' },
+            { label: 'Υπέρβαση πάνω από 24 ώρες', text: 'η χρέωση δεν σταματά πλέον στις 24 ώρες, σταματά μόνο στο ανώτατο όριο (ενότητα 3).' },
+            { label: 'Εκπτωτικός κωδικός', text: 'δεν συνδυάζεται με wallet, ούτε όταν το wallet καλύπτει όλη την τιμή (ενότητα 6).' },
+            { label: 'Αναληθής αναφορά', text: 'η Spotly μπορεί να λάβει και μέτρα για τον λογαριασμό (ενότητα 3).' },
+          ],
+        },
       ],
+      footnote: 'Οι κρατήσεις που υπάρχουν ήδη κρατούν τους προηγούμενους κανόνες. Ενημερώθηκε και η Πολιτική Απορρήτου, για τα δεδομένα που συλλέγουμε στις αναφορές πιασμένης θέσης και στις αναστολές.',
+      privacyLink: 'Δες την Πολιτική Απορρήτου',
     },
     sections: [
       {
@@ -189,15 +213,32 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     title2: 'Use',
     updated: 'Last Updated: [GO-LIVE DATE]',
     changes: {
+      anchor: 'what-changed',
       title: 'What changed',
-      items: [
-        { label: 'When it applies', text: 'the maximum charge, the occupied spot rules, and paying with wallet and card apply to new bookings from [GO-LIVE DATE] with the updated version of the app. The other changes apply to bookings made from [HOST DATE] on. Existing bookings keep the previous rules.' },
-        { label: 'Overstay and maximum charge', text: 'a charge per half hour after the grace period, with a maximum for each booking. For bookings made before [HOST DATE], the charge also stops after 24 hours if that amount is lower (section 3).' },
-        { label: 'Warning and suspension', text: 'for bookings made from [HOST DATE], when a booking reaches the maximum, the first time the driver receives a warning and after that a suspension of new bookings; only the last 12 months count. Nothing earlier counts (section 3).' },
-        { label: 'Occupied spot', text: 'report it with a photo in the app, with a full refund and credits if approved (section 3).' },
-        { label: 'Wallet', text: 'pay with wallet and card together, without a promo code. For bookings made from [HOST DATE], the wallet cannot be combined with a promo code at all (section 6).' },
-        { label: 'Overstay split with hosts', text: 'for bookings made from [HOST DATE], from 80/20 to 50/50 on 24/7 spots, or the first €10 to Spotly when the next driver is compensated; 100% to the host on spots with set hours. Until then it stays 80/20 (section 5).' },
+      groups: [
+        {
+          title: 'From [GO-LIVE DATE]',
+          note: 'For new bookings made with the updated version of the app.',
+          items: [
+            { label: 'Overstay limit', text: 'the overstay charge has a maximum for each booking (section 3).' },
+            { label: 'Occupied spot', text: 'report it with a photo in the app. If approved, you get a full refund and credits (section 3).' },
+            { label: 'Wallet and card together', text: 'in one payment, without a promo code (section 6).' },
+          ],
+        },
+        {
+          title: 'From [HOST DATE]',
+          note: 'Only for bookings made from this date on, with the updated version.',
+          items: [
+            { label: 'For drivers, account suspension', text: 'when an overstay reaches the maximum charge: a warning the 1st time, a suspension of new bookings for 15 days the 2nd time, and for 1 month from the 3rd time on. Only the last 12 months count, and nothing before this date (section 3).' },
+            { label: 'For hosts, overstay split', text: 'on 24/7 spots it changes from 80/20 to 50/50. If the next driver is compensated, the first €10 goes to Spotly and the rest to the host. On spots with set hours, 100% goes to the host. The split of the booking itself stays 80/20 (section 5).' },
+            { label: 'Overstays longer than 24 hours', text: 'the charge no longer stops after 24 hours; it stops only at the maximum (section 3).' },
+            { label: 'Promo codes', text: 'cannot be combined with the wallet, even when the wallet covers the full price (section 6).' },
+            { label: 'False report', text: 'Spotly may also take action on the account (section 3).' },
+          ],
+        },
       ],
+      footnote: 'Existing bookings keep the previous rules. The Privacy Policy was also updated, for the data we collect in occupied spot reports and suspensions.',
+      privacyLink: 'Read the Privacy Policy',
     },
     sections: [
       {

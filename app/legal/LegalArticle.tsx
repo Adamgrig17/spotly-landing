@@ -16,15 +16,33 @@ export function LegalArticle({ doc, lang }: { doc: LegalDoc; lang: 'el' | 'en' }
 
       <div className="space-y-12 text-gray-300 leading-relaxed">
         {doc.changes ? (
-          <section className="rounded-2xl border border-[#00E676]/30 bg-[#00E676]/[0.06] p-6">
-            <h2 className="text-xl font-bold text-white mb-3">{doc.changes.title}</h2>
-            <ul className="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
-              {doc.changes.items.map((item) => (
-                <li key={item.label ?? item.text}>
-                  {item.label ? <strong className="text-white">{item.label}:</strong> : null} {item.text}
-                </li>
+          <section
+            id={doc.changes.anchor}
+            className="scroll-mt-8 rounded-2xl border border-[#00E676]/30 bg-[#00E676]/[0.06] p-6"
+          >
+            <h2 className="text-2xl font-bold text-white mb-5">{doc.changes.title}</h2>
+            <div className="space-y-6">
+              {doc.changes.groups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="text-lg font-bold text-[#00E676]">{group.title}</h3>
+                  <p className="text-sm text-gray-400 mb-2">{group.note}</p>
+                  <ul className="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+                    {group.items.map((item) => (
+                      <li key={item.label ?? item.text}>
+                        {item.label ? <strong className="text-white">{item.label}:</strong> : null} {item.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
+            <p className="mt-6 text-sm text-gray-400">
+              {doc.changes.footnote}{' '}
+              <a href="/privacy" className="text-[#00E676] hover:underline">
+                {doc.changes.privacyLink}
+              </a>
+              .
+            </p>
           </section>
         ) : null}
 
