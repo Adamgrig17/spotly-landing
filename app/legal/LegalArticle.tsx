@@ -15,6 +15,19 @@ export function LegalArticle({ doc, lang }: { doc: LegalDoc; lang: 'el' | 'en' }
       </div>
 
       <div className="space-y-12 text-gray-300 leading-relaxed">
+        {doc.changes ? (
+          <section className="rounded-2xl border border-[#00E676]/30 bg-[#00E676]/[0.06] p-6">
+            <h2 className="text-xl font-bold text-white mb-3">{doc.changes.title}</h2>
+            <ul className="list-disc pl-6 space-y-1.5 marker:text-[#00E676]">
+              {doc.changes.items.map((item) => (
+                <li key={item.label ?? item.text}>
+                  {item.label ? <strong className="text-white">{item.label}:</strong> : null} {item.text}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {doc.intro ? (
           <section>
             <p className="text-lg font-medium text-white mb-6">{doc.intro}</p>
