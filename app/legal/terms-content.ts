@@ -37,7 +37,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     changes: {
       title: 'Τι άλλαξε',
       items: [
-        { label: 'Από πότε ισχύουν', text: 'για τους οδηγούς, στις νέες κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE]. Για τους hosts, το νέο μοίρασμα της υπέρβασης ισχύει από [ΗΜΕΡΟΜΗΝΙΑ HOSTS]. Οι κρατήσεις που υπάρχουν ήδη κρατούν τους προηγούμενους κανόνες.' },
+        { label: 'Από πότε ισχύουν', text: 'για τους οδηγούς, στις νέες κρατήσεις από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE] και μετά την αποδοχή των όρων. Για τους hosts, το νέο μοίρασμα της υπέρβασης ισχύει από [ΗΜΕΡΟΜΗΝΙΑ HOSTS]. Οι κρατήσεις που υπάρχουν ήδη κρατούν τους προηγούμενους κανόνες.' },
         { label: 'Υπέρβαση χρόνου και ανώτατο όριο', text: 'χρέωση ανά μισάωρο μετά το περιθώριο ανοχής, με ανώτατο όριο για κάθε κράτηση (ενότητα 3).' },
         { label: 'Προειδοποίηση και αναστολή', text: 'όταν μια κράτηση φτάνει το ανώτατο όριο, την πρώτη φορά ο οδηγός λαμβάνει προειδοποίηση και τις επόμενες αναστολή νέων κρατήσεων· μετρούν οι τελευταίοι 12 μήνες (ενότητα 3).' },
         { label: 'Πιασμένη θέση', text: 'αναφορά με φωτογραφία μέσα από την εφαρμογή, με πλήρη επιστροφή και credits αν εγκριθεί (ενότητα 3).' },
@@ -63,7 +63,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
       },
       {
         title: '3. Κρατήσεις, Ακυρώσεις, Υπέρβαση Χρόνου & Πιασμένη Θέση',
-        intro: 'Το ανώτατο όριο, η προειδοποίηση και αναστολή και η πιασμένη θέση ισχύουν για νέες κρατήσεις σε θέσεις Host από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE], όταν η εφαρμογή σου δείχνει το όριο υπέρβασης πριν την πληρωμή. Αν χρησιμοποιείς παλιότερη έκδοση που δεν το δείχνει, και για κρατήσεις που έγιναν πριν από αυτή την ημερομηνία, ισχύουν οι προηγούμενοι όροι.',
+        intro: 'Το ανώτατο όριο, η προειδοποίηση και αναστολή και η πιασμένη θέση ισχύουν για νέες κρατήσεις σε θέσεις Host από [ΗΜΕΡΟΜΗΝΙΑ GO-LIVE], εφόσον έχεις αποδεχτεί αυτούς τους όρους στην εφαρμογή ή κατά την εγγραφή σου. Για κρατήσεις που έγιναν πριν από την αποδοχή, ή αν χρησιμοποιείς παλιότερη έκδοση της εφαρμογής και δεν τους έχεις αποδεχτεί, ισχύουν οι προηγούμενοι όροι.',
         bullets: [
           { label: 'Δωρεάν ακύρωση', text: 'Για θέσεις Host, μπορείς να ακυρώσεις δωρεάν μια κράτηση μέσα σε 10 λεπτά από τη στιγμή που την έκανες. Επιπλέον, μια προγραμματισμένη κράτηση ακυρώνεται δωρεάν έως 1 ώρα πριν την ώρα έναρξης. Αν ακυρώσεις μέσα στην τελευταία ώρα πριν την έναρξη, χρεώνεται η τιμή της κράτησης. Κατά την κράτηση δεν δεσμεύεται επιπλέον ποσό για υπέρβαση. Μετά την έναρξη, η κράτηση μπορεί να ακυρωθεί δωρεάν μόνο μέσα στα πρώτα 10 λεπτά. Για επαγγελματικούς χώρους ισχύει η ενότητα 10.' },
           { label: 'Πακέτα', text: 'Για πακέτα ημέρας, εβδομάδας ή μήνα, η δωρεάν ακύρωση ισχύει όταν απομένουν πάνω από 48 ώρες πριν την έναρξη και γίνεται πλήρης επιστροφή (100%). Στις 48 ώρες πριν την έναρξη και πιο κοντά, δεν παρέχεται επιστροφή (0%) και χρεώνεται η τιμή της κράτησης. Ισχύει επίσης η δωρεάν ακύρωση μέσα σε 10 λεπτά από τη στιγμή της κράτησης.' },
@@ -191,7 +191,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     changes: {
       title: 'What changed',
       items: [
-        { label: 'When it applies', text: 'for drivers, to new bookings from [GO-LIVE DATE]. For hosts, the new overstay split applies from [HOST DATE]. Existing bookings keep the previous rules.' },
+        { label: 'When it applies', text: 'for drivers, to new bookings from [GO-LIVE DATE] made after accepting the terms. For hosts, the new overstay split applies from [HOST DATE]. Existing bookings keep the previous rules.' },
         { label: 'Overstay and maximum charge', text: 'a charge per half hour after the grace period, with a maximum for each booking (section 3).' },
         { label: 'Warning and suspension', text: 'when a booking reaches the maximum, the first time the driver receives a warning and after that a suspension of new bookings; only the last 12 months count (section 3).' },
         { label: 'Occupied spot', text: 'report it with a photo in the app, with a full refund and credits if approved (section 3).' },
@@ -217,7 +217,7 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
       },
       {
         title: '3. Bookings, Cancellations, Overstay & Occupied Spots',
-        intro: 'The maximum charge, the warning and suspension, and the occupied spot rules apply to new bookings of Host spots from [GO-LIVE DATE], when your app shows the overstay maximum before payment. If you use an older version that does not show it, and for bookings made before that date, the previous terms apply.',
+        intro: 'The maximum charge, the warning and suspension, and the occupied spot rules apply to new bookings of Host spots from [GO-LIVE DATE], once you have accepted these terms in the app or when you signed up. For bookings made before you accepted, or if you use an older version of the app and have not accepted them, the previous terms apply.',
         bullets: [
           { label: 'Free cancellation', text: 'For Host spots, you can cancel a booking free of charge within 10 minutes of making it. In addition, a scheduled booking can be cancelled free of charge up to 1 hour before the start time. If you cancel within the last hour before the start, the booking price is charged. No extra amount is authorized at booking for overtime. After the start time, the booking can be cancelled free of charge only within the first 10 minutes. Section 10 applies to professional facilities.' },
           { label: 'Packages', text: 'For day, week, or month packages, free cancellation applies when more than 48 hours remain before the start time, and the refund is full (100%). At 48 hours before the start and closer, there is no refund (0%) and the booking price is charged. Free cancellation within 10 minutes of making the booking also applies.' },
