@@ -3,9 +3,11 @@
  * the privacy policy and the home page FAQ all take them from this file.
  *
  * release: the day 1.0.16 goes live.
- * hosts:   the later date (strikes, host split, promo with wallet). At least 15
- *          days after the last terms email, and the same day as the setting
- *          `overstay_host_split_from` in the database.
+ * hosts:   the later date (strikes, host split, promo with wallet): 16 days after
+ *          the day the terms email goes out. Publish this page the same day, before
+ *          the send: the server reads the page and refuses to send with another
+ *          date. If the send ends on a later day, the admin page shows the new date
+ *          and it must change here too.
  */
 export const TERMS_DATES: { release: string | null; hosts: string | null } = {
   release: null,
