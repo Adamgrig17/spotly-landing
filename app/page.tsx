@@ -4,6 +4,7 @@ import Image from 'next/image';
 import logoImg from '../public/logo.png';
 import spotMascotImg from '../public/spot-mascot.png';
 import { useBrandMark } from '@/components/brand-mark';
+import { fillTermsDates } from '@/lib/termsDates';
 import { useLanguage } from './context/LanguageContext';
 import { Car, MapPin, Zap, ShieldCheck, ArrowRight, Smartphone, Key, Clock, Star, Wifi, Wallet, CheckCircle2, X, Calendar, ChevronDown, Mail, Phone, ChevronUp } from 'lucide-react';
 
@@ -378,7 +379,7 @@ const FAQSection = () => {
             <FAQItem 
               key={index}
               question={faq.question}
-              answer={faq.answer}
+              answer={fillTermsDates(faq.answer)}
               isOpen={openIndex === index}
               onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
             />

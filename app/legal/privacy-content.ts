@@ -1,6 +1,7 @@
+import { fillTermsDates } from '@/lib/termsDates';
 import type { LegalDoc } from './terms-content';
 
-export const privacyContent: Record<'el' | 'en', LegalDoc> = {
+export const privacyContent: Record<'el' | 'en', LegalDoc> = fillTermsDates({
   el: {
     langLabel: 'Ελληνικά',
     back: 'Επιστροφη στην Αρχικη',
@@ -169,4 +170,4 @@ export const privacyContent: Record<'el' | 'en', LegalDoc> = {
     contactTitle: '7. Contact',
     contactText: 'To exercise your rights, contact us at:',
   },
-};
+});

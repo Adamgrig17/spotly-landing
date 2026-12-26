@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 import { APEX_REDIRECT_SOURCE } from "./lib/apexRedirect";
+import { assertTermsDatesReady } from "./lib/termsDates";
+
+// The new terms must not go live with a missing date.
+if (process.env.VERCEL_ENV === "production") assertTermsDatesReady();
 
 const nextConfig: NextConfig = {
   // The built-in slash redirect is a relative 308, so /promo/spartak/ on the

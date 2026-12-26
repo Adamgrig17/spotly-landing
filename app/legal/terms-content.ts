@@ -1,3 +1,5 @@
+import { fillTermsDates } from '@/lib/termsDates';
+
 export type LegalBullet = { label?: string; text: string };
 
 export type LegalSection = {
@@ -24,7 +26,7 @@ export type LegalDoc = {
 export const TERMS_EL_CORE =
   'Απαγορευμένο περιεχόμενο και συμπεριφορά. Η Spotly εφαρμόζει πολιτική μηδενικής ανοχής σε προσβλητικό περιεχόμενο και σε καταχρηστική συμπεριφορά χρηστών. Απαγορεύεται η δημοσίευση ή αποστολή περιεχομένου που είναι παράνομο, υβριστικό, απειλητικό, ρατσιστικό, σεξουαλικού περιεχομένου, παρενοχλητικό ή που παραβιάζει δικαιώματα τρίτων. Οι αναφορές εξετάζονται εντός 24 ωρών. Το περιεχόμενο που παραβιάζει τους παρόντες όρους αφαιρείται και οι λογαριασμοί που εμπλέκονται αναστέλλονται ή διαγράφονται οριστικά, χωρίς προειδοποίηση.';
 
-export const termsContent: Record<'el' | 'en', LegalDoc> = {
+export const termsContent: Record<'el' | 'en', LegalDoc> = fillTermsDates({
   el: {
     langLabel: 'Ελληνικά',
     back: 'Επιστροφη στην Αρχικη',
@@ -311,4 +313,4 @@ export const termsContent: Record<'el' | 'en', LegalDoc> = {
     contactTitle: '16. Contact',
     contactText: 'If you have any questions about these Terms of Use, please contact us at',
   },
-};
+});
