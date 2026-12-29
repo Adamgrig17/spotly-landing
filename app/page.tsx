@@ -180,7 +180,7 @@ const faqContent = {
       },
       {
         question: "Τι γίνεται αν ένας οδηγός κλείσει τη θέση και την ακυρώσει τελευταία στιγμή;",
-        answer: "Για να διασφαλίσουμε τα έσοδά σας, οι οδηγοί έχουν δικαίωμα δωρεάν ακύρωσης μόνο μέσα στα πρώτα 10 λεπτά από τη στιγμή της κράτησης. Μετά τα 10 λεπτά, η ακύρωση δεν είναι εφικτή. Ωστόσο, αν ένας οδηγός κλείσει π.χ. για 2 ώρες και αποχωρήσει στη 1 ώρα, η κράτηση τερματίζεται, του επιστρέφεται το υπόλοιπο στο Spotly Wallet του, και η θέση σας απελευθερώνεται άμεσα για τον επόμενο πελάτη."
+        answer: "Εξαρτάται από το πότε ακυρώνει. Ο οδηγός ακυρώνει δωρεάν μέσα σε 10 λεπτά από τη στιγμή που έκανε την κράτηση, ή έως 1 ώρα πριν από την έναρξη. Αν ακυρώσει μέσα στην τελευταία ώρα πριν από την έναρξη, χρεώνεται την τιμή της κράτησης και εσείς λαμβάνετε κανονικά το μερίδιό σας. Για πακέτα ημέρας, εβδομάδας ή μήνα, η ακύρωση είναι δωρεάν όταν απομένουν πάνω από 48 ώρες πριν από την έναρξη. Αφού ξεκινήσει η κράτηση, ακυρώνεται μόνο μέσα στα πρώτα 10 λεπτά. Αν ο οδηγός φύγει νωρίτερα, δεν του επιστρέφονται χρήματα για τον χρόνο που δεν χρησιμοποίησε. Μετά από ακύρωση ή πρόωρη αποχώρηση, η θέση σας είναι αμέσως ξανά διαθέσιμη για τον επόμενο οδηγό, μέσα στο ωράριό σας."
       },
       {
         question: "Υπάρχει κάποιο νομικό ζήτημα με την ενοικίαση της θέσης μου; Πώς δηλώνω τα έσοδα;",
@@ -235,7 +235,7 @@ const faqContent = {
       },
       {
         question: "What if a driver books my spot and cancels at the last minute?",
-        answer: "To protect your earnings, drivers can cancel for free only within the first 10 minutes after booking. After 10 minutes, cancellation is no longer possible. However, if a driver books e.g. 2 hours and leaves after 1 hour, the booking ends, the remaining balance is refunded to their Spotly Wallet, and your spot is immediately released for the next customer."
+        answer: "It depends on when they cancel. A driver can cancel free of charge within 10 minutes of making the booking, or up to 1 hour before the start. If they cancel within the last hour before the start, they are charged the booking price and you receive your share as usual. For day, week or month packages, cancellation is free when more than 48 hours remain before the start. Once the booking has started, it can be cancelled only within the first 10 minutes. If the driver leaves early, there is no refund for the time they did not use. After a cancellation or an early departure, your spot is available again right away for the next driver, within your opening hours."
       },
       {
         question: "Are there any legal issues with renting out my spot? How do I declare the income?",
