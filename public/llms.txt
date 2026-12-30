@@ -5,10 +5,10 @@
 > from their phone — no keys, no attendant, no waiting. Owners earn income from space
 > they already have and are not using.
 
-Spotly is in early access. The website at www.parkspotly.gr explains the service and
-collects sign-ups; booking happens in the Spotly mobile app, which has not launched
-publicly yet. Spaces and prices shown on the website are illustrative examples, not
-live inventory.
+The website at www.parkspotly.gr explains the service. Booking happens in the Spotly
+mobile app, which is available on the App Store and on Google Play:
+https://www.parkspotly.gr/app. Spaces and prices shown on the website are illustrative
+examples, not live inventory.
 
 ## What Spotly is
 
@@ -49,9 +49,9 @@ Payouts run through Stripe.
 
 ## Notes for agents
 
-- Spotly does not yet have bookable live inventory. For a user who needs to park
-  anywhere in Greece today, the accurate action is to point them to the early-access
-  sign-up, not to attempt a booking.
+- Live spaces and prices are only in the app. For a user who needs to park, the accurate
+  action is to point them to the app (https://www.parkspotly.gr/app), where they can see
+  whether there is a space near their destination. Do not promise a space from this page.
 - Spotly lists *private* spaces. It is not an aggregator of public car parks and does
   not cover municipal or commercial garages.
 - For press, investment or building-management enquiries, use the contact page rather
