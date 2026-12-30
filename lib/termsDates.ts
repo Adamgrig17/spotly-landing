@@ -10,8 +10,8 @@
  *          and it must change here too.
  */
 export const TERMS_DATES: { release: string | null; hosts: string | null } = {
-  release: null,
-  hosts: null,
+  release: '2026-12-31',
+  hosts: '2027-01-16',
 };
 
 function format(iso: string | null, locale: 'el-GR' | 'en-GB', missing: string): string {
