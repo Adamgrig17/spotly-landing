@@ -11,6 +11,8 @@ export const APP_STORE = 'https://apps.apple.com/gr/app/id6792035342';
 export const PLAY_STORE =
   'https://play.google.com/store/apps/details?id=com.spotly.mobile';
 export const WEB_BOOKING = 'https://app.parkspotly.gr';
+// Opens the Spartak garage card on the web map, after sign-in.
+export const SPARTAK_WEB_BOOKING = `${WEB_BOOKING}/map?facility=4e91d52f-983a-4b89-92ac-fe7ffe6faaac`;
 export const APP_LINK = `${SITE}/app`;
 
 export type Platform = 'ios' | 'android' | 'desktop';
@@ -25,6 +27,8 @@ export type Promo = {
   subtitle: string;
   figure: PromoFigure;
   code?: string;
+  /** Where «Κλείσε από το web» goes. */
+  webHref: string;
 };
 
 const PROMOS: Record<Promo['slug'], Promo> = {
@@ -34,12 +38,14 @@ const PROMOS: Record<Promo['slug'], Promo> = {
     subtitle: 'έκπτωση στην επόμενη κράτησή σου',
     figure: { kind: 'euro', value: 3 },
     code: 'WELCOME3',
+    webHref: WEB_BOOKING,
   },
   spartak: {
     slug: 'spartak',
     title: '−10% στο Spartak Parking',
     subtitle: '−10% στο app · −5% στο web',
     figure: { kind: 'percent', value: 10 },
+    webHref: SPARTAK_WEB_BOOKING,
   },
 };
 

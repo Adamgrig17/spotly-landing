@@ -6,7 +6,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   APP_STORE,
   PLAY_STORE,
-  WEB_BOOKING,
   formatFigure,
   storeUrl,
   type Platform,
@@ -207,7 +206,7 @@ export function PromoScreen({
               </a>
             </div>
             <AppQr />
-            <a className="promo-web" href={WEB_BOOKING}>
+            <a className="promo-web" href={promo.webHref}>
               Κλείσε από το web
             </a>
           </>
